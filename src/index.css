@@ -1,0 +1,188 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+[data-theme='light'] {
+  /* Light Theme: Warm Beige & Espresso Brown */
+  --color-bg: #f5efe6;
+  --color-surface: #fdfaf5;
+  --color-surface-2: #ede3d4;
+  --color-border: #d8c7b0;
+  --color-primary: #7c4d2b;
+  --color-primary-hover: #5e381e;
+  --color-accent: #b07d4f;
+  --color-text: #2c1e14;
+  --color-muted: #6f5845;
+  --color-danger: #c0392b;
+  --color-warning: #c87d1a;
+  --color-success: #2f7d4c;
+  --shadow-card: 0 4px 20px -4px rgba(74, 46, 24, 0.1);
+}
+
+[data-theme='dark'] {
+  /* Dark Theme: Midnight Purple & Royal Blue */
+  --color-bg: #0f0d1f;
+  --color-surface: #181533;
+  --color-surface-2: #231e47;
+  --color-border: #352e68;
+  --color-primary: #8b5cf6;
+  --color-primary-hover: #7c3aed;
+  --color-accent: #3b82f6;
+  --color-text: #eef0ff;
+  --color-muted: #a2a5d1;
+  --color-danger: #f43f5e;
+  --color-warning: #f59e0b;
+  --color-success: #10b981;
+  --shadow-card: 0 6px 24px -6px rgba(5, 4, 18, 0.55);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+body.wait-cursor,
+body.wait-cursor * {
+  cursor: wait !important;
+}
+
+.card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-card);
+}
+
+.card-subtle {
+  background-color: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: #fff;
+  border-radius: 0.75rem;
+  padding: 0.55rem 1rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--color-primary-hover);
+}
+.btn-primary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-ghost {
+  background-color: var(--color-surface-2);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  padding: 0.5rem 0.9rem;
+  font-weight: 500;
+  font-size: 0.875rem;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+.btn-ghost:hover {
+  border-color: var(--color-primary);
+}
+
+.input-field {
+  width: 100%;
+  background-color: var(--color-surface-2);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  padding: 0.55rem 0.85rem;
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.input-field:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 22%, transparent);
+}
+
+/* Custom thin scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-muted);
+}
+
+/* Due within 24h amber pulse */
+@keyframes amberPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(245, 158, 11, 0);
+  }
+}
+.pulse-amber {
+  animation: amberPulse 2s infinite;
+}
+
+/* Panic alarm shake */
+@keyframes panicShake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-3px) rotate(-0.3deg); }
+  20%, 40%, 60%, 80% { transform: translateX(3px) rotate(0.3deg); }
+}
+.panic-shake {
+  animation: panicShake 0.6s ease-in-out infinite;
+}
+
+@keyframes panicFlash {
+  0%, 100% { border-color: #ef4444; }
+  50% { border-color: #fca5a5; }
+}
+.panic-border {
+  animation: panicFlash 0.9s infinite;
+}
+
+/* Ragebait Stage 3: Gravity Fall */
+.gravity-falling {
+  transition: transform 1.25s cubic-bezier(0.55, 0.055, 0.675, 0.19), opacity 1.1s ease !important;
+  pointer-events: none !important;
+}
+
+/* Ragebait Stage 4: Venom subtle tilt */
+.venom-active .card,
+.venom-active .btn-primary {
+  transition: transform 0.12s ease-out;
+  will-change: transform;
+}
